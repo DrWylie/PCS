@@ -1,0 +1,39 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Phoenix Crystal Systems - Defragmentation & Cleanup
+
+echo "=========================================="
+echo "      PCS Defragmentation Utility         "
+echo "=========================================="
+
+LOG="$HOME/PCS/logs/defrag_$(date +%Y%m%d_%H%M%S).log"
+echo "[*] Log: $LOG"
+mkdir -p "$HOME/PCS/tmp"
+mkdir -p "$HOME/PCS/archive"
+mkdir -p "$HOME/PCS/logs"
+
+# Cleanup duplicate scripts (same content)
+echo "[*] Scanning for duplicate scripts..." | tee -a "$LOG"
+find "$HOME/PCS" -type f -name "*.sh" | while read -r file; do
+    HASH=$(sha256sum "$file" | awk '{print $1}')
+    if grep -q "$HASH" "$HOME/PCS/tmp/hash_list.txt" 2>/dev/null; then
+        echo "   ✗ Duplicate found: $file" | tee -a "$LOG"
+        mv "$file" "$HOME/PCS/archive/" 2>/dev/null
+    else
+        echo "$HASH" >> "$HOME/PCS/tmp/hash_list.txt"
+    fi
+done
+
+# Cleanup large empty logs
+echo "[*] Removing empty logs..." | tee -a "$LOG"
+find "$HOME/PCS/logs" -type f -size 0 -delete
+
+# Consolidate tmp files
+echo "[*] Consolidating temporary files..." | tee -a "$LOG"
+find "$HOME/PCS/tmp" -type f -name "*.tmp" -exec mv {} "$HOME/PCS/archive/" \; 2>/dev/null
+
+# Optional: trim whitespace & sort paths
+echo "[*] Normalizing paths and permissions..." | tee -a "$LOG"
+find "$HOME/PCS" -type f -name "*.sh" -exec dos2unix {} \; 2>/dev/null
+chmod +x "$HOME/PCS"/bin/*.sh
+
+echo "[✓] PCS Defrag Complete." | tee -a "$LOG"

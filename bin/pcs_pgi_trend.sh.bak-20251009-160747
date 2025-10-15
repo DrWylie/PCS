@@ -1,0 +1,20 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# PCS PGI Trendline - shows last 7 days with deduplication
+
+LOG=~/PCS/logs/pgi_checkpoints.log
+TODAY=$(date +%Y-%m-%d)
+
+echo "=== PCS PGI Trendline ($(date)) ==="
+
+# Extract latest score per date
+awk '
+{
+  date=$1
+  score=$3
+  data[date]=$0   # overwrite, so the last one for each date is kept
+}
+END {
+  for (d in data) {
+    print data[d]
+  }
+}' "$LOG" | sort | tail -n 7

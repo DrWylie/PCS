@@ -1,0 +1,183 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+PCS Deep Repair Harness - Auto + Guided Fixing
+
+BROKEN_LIST=(
+"$HOME/PCS/pcs.sh"
+"$HOME/l.sh"
+"$HOME/pcs_core/pcs_master_loader.sh"
+"$HOME/pcs_script_check.sh"
+"$HOME/phoenix-terminal/pcs_core_sweep.sh"
+"$HOME/phoenix-terminal/pcs_env.sh"
+"$HOME/phoenix-terminal/pcs_lib.sh"
+"$HOME/phoenix-terminal/pcs_repair_and_check.sh"
+"$HOME/phoenix-terminal/pcs_runtime_isolate.sh"
+"$HOME/phoenix-terminal/pcs_runtime_matrix.sh"
+"$HOME/test_modules.sh"
+)
+
+LOG=~/pcs_repair.log
+echo "=== PCS Deep Repair Harness ===" | tee -a "$LOG"
+date | tee -a "$LOG"
+
+for f in "${BROKEN_LIST[@]}"; do
+echo "" | tee -a "$LOG"
+echo "[*] Checking $f ..." | tee -a "$LOG"
+
+# Initial syntax check
+bash -n "$f" 2> /tmp/pcs_err.log
+if [ $? -eq 0 ]; then
+    echo "[PCS] ✓ $f repaired successfully" | tee -a "$LOG"
+else
+    echo "[PCS] ✗ $f still broken — manual repair needed." | tee -a "$LOG"
+    cat /tmp/pcs_err.log | tee -a "$LOG"
+fi
+# Tier 1: Auto-balance block keywords
+TMP=$(mktemp)
+cp "$f" "$TMP"
+if_count=$(grep -cE '^\s*if ' "$TMP")
+fi_count=$(grep -cE '^\s*fi' "$TMP")
+for_count=$(grep -cE '^\s*for ' "$TMP")
+done_count=$(grep -cE '^\s*done' "$TMP")
+case_count=$(grep -cE '^\s*case ' "$TMP")
+esac_count=$(grep -cE '^\s*esac' "$TMP")
+
+{
+    cat "$TMP"
+    [ $if_count -gt $fi_count ] && echo "fi  # Auto-added"
+    [ $for_count -gt $done_count ] && echo "done  # Auto-added"
+    [ $case_count -gt $esac_count ] && echo "esac  # Auto-added"
+} > "$f"
+
+rm "$TMP"
+
+bash -n "$f" 2>/tmp/pcs_err.log
+if [ $? -eq 0 ]; then
+    echo "   ✓ Fixed by auto-balancing keywords." | tee -a "$LOG"
+    continue
+fi
+
+# Tier 2: Strip DOS carriage returns
+sed -i 's/\r$//' "$f"
+bash -n "$f" 2>/tmp/pcs_err.log
+if [ $? -eq 0 ]; then
+    echo "   ✓ Fixed by stripping CRLF line endings." | tee -a "$LOG"
+    continue
+fi
+
+# Tier 3: Manual repair with nano
+echo "   ✗ Still broken — manual repair needed." | tee -a "$LOG"
+if [ -n "$errline" ]; then
+    echo "   Opening nano at line $errline..." | tee -a "$LOG"
+    nano +$errline "$f"
+else
+    nano "$f"
+fi
+
+# Recheck after manual edit
+bash -n "$f" 2>/tmp/pcs_err.log
+if [ $? -eq 0 ]; then
+    echo "   ✓ Fixed after manual edit." | tee -a "$LOG"
+else
+    echo "   ✗ Still broken after manual edit." | tee -a "$LOG"
+fi
+
+done
+
+echo ""
+echo "=== Deep Repair Pass Finished ===" | tee -a "$LOG"
+
+#!/data/data/com.termux/files/usr/bin/bash
+# PCS Deep Repair Harness - Auto + Guided Fixing
+
+BROKEN_LIST=(
+  "$HOME/PCS/pcs.sh"
+  "$HOME/l.sh"
+  "$HOME/pcs_core/pcs_master_loader.sh"
+  "$HOME/pcs_script_check.sh"
+  "$HOME/phoenix-terminal/pcs_core_sweep.sh"
+  "$HOME/phoenix-terminal/pcs_env.sh"
+  "$HOME/phoenix-terminal/pcs_lib.sh"
+  "$HOME/phoenix-terminal/pcs_repair_and_check.sh"
+  "$HOME/phoenix-terminal/pcs_runtime_isolate.sh"
+  "$HOME/phoenix-terminal/pcs_runtime_matrix.sh"
+  "$HOME/test_modules.sh"
+)
+
+LOG=~/pcs_repair.log
+echo "=== PCS Deep Repair Harness ===" | tee -a "$LOG"
+date | tee -a "$LOG"
+
+for f in "${BROKEN_LIST[@]}"; do
+    echo "" | tee -a "$LOG"
+    echo "[*] Checking $f ..." | tee -a "$LOG"
+
+    # Initial syntax check
+    bash -n "$f" 2> /tmp/pcs_err.log
+    if [ $? -eq 0 ]; then
+        echo "   ✓ Already fixed: $f" | tee -a "$LOG"
+        continue
+    fi
+
+    errmsg=$(< /tmp/pcs_err.log)
+    errline=$(echo "$errmsg" | grep -o "line [0-9]*" | awk '{print $2}')
+    echo "   ✗ Error: $errmsg" | tee -a "$LOG"
+
+    # Tier 1: Auto-balance block keywords
+    TMP=$(mktemp)
+    cp "$f" "$TMP"
+    if_count=$(grep -cE '^\s*if ' "$TMP")
+    fi_count=$(grep -cE '^\s*fi' "$TMP")
+    for_count=$(grep -cE '^\s*for ' "$TMP")
+    done_count=$(grep -cE '^\s*done' "$TMP")
+    case_count=$(grep -cE '^\s*case ' "$TMP")
+    esac_count=$(grep -cE '^\s*esac' "$TMP")
+
+    {
+        cat "$TMP"
+        [ $if_count -gt $fi_count ] && echo "fi  # Auto-added"
+        [ $for_count -gt $done_count ] && echo "done  # Auto-added"
+        [ $case_count -gt $esac_count ] && echo "esac  # Auto-added"
+    } > "$f"
+
+    rm "$TMP"
+
+    bash -n "$f" 2>/tmp/pcs_err.log
+    if [ $? -eq 0 ]; then
+        echo "   ✓ Fixed by auto-balancing keywords." | tee -a "$LOG"
+        continue
+    fi
+
+    # Tier 2: Strip DOS carriage returns (common cause)
+    sed -i 's/\r$//' "$f" bash -n "$f"
+    2>/tmp/pcs_err.log if [ $? -eq 0 ]; then
+        echo " ✓ Fixed by stripping CRLF line
+        endings." | tee -a "$LOG" continue
+    fi
+    # Tier 3: Manual repair with nano
+    echo " ✗ Still broken — manual repair
+    needed." | tee -a "$LOG" if [ -n
+    "$errline" ]; then
+        echo " Opening nano at line
+        $errline..." | tee -a "$LOG" nano
+        +$errline "$f"
+    else nano "$f" fi
+    # Recheck after edit
+    bash -n "$f" 2>/tmp/pcs_err.log if [ $?
+    -eq 0 ]; then
+        echo " ✓ Fixed after manual edit." |
+        tee -a "$LOG"
+    else echo " ✗ Still broken after manual
+        edit." | tee -a "$LOG"
+    fi done echo ""
+echo "=== Deep Repair Pass Finished ===" | tee -a "$LOG"
+fi
+done
+if [ $? -eq 0 ]; then
+    echo "[CROSS] $(date) - Deep Repair completed cleanly" >> $HOME/PCS/logs/pgi_events.log
+else
+    echo "[MAJOR] $(date) - Deep Repair ended with errors" >> $HOME/PCS/logs/pgi_events.log
+fi
+# Run PGI Reporter after each Deep Repair cycle
+$HOME/PCS/bin/pcs_pgi_report.sh >> $HOME/PCS/logs/pgi_report_auto.log 2>&1
+

@@ -1,0 +1,695 @@
+{
+  "timestamp": "2025-10-14T07:05:22.590922+00:00",
+  "adapters": {
+    "python->unknown": {
+      "file": "adapter_python.py",
+      "source": "python",
+      "target": "unknown",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_python.py"
+    },
+    "shell->unknown": {
+      "file": "adapter_shell.py",
+      "source": "shell",
+      "target": "unknown",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_shell.py"
+    },
+    "go->js": {
+      "file": "adapter_go-js.py",
+      "source": "go",
+      "target": "js",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_go-js.py"
+    },
+    "cpp->unknown": {
+      "file": "adapter_cpp.py",
+      "source": "cpp",
+      "target": "unknown",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cpp.py"
+    },
+    "js->unknown": {
+      "file": "adapter_js.py",
+      "source": "js",
+      "target": "unknown",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_js.py"
+    },
+    "cpp->rust": {
+      "file": "adapter_cpp-rust.py",
+      "source": "cpp",
+      "target": "rust",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cpp-rust.py"
+    },
+    "python->rust": {
+      "file": "adapter_python-rust.py",
+      "source": "python",
+      "target": "rust",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_python-rust.py"
+    },
+    "rust->go": {
+      "file": "adapter_rust-go.py",
+      "source": "rust",
+      "target": "go",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_rust-go.py"
+    },
+    "js->ts": {
+      "file": "adapter_js-ts.py",
+      "source": "js",
+      "target": "ts",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_js-ts.py"
+    },
+    "ts->cs": {
+      "file": "adapter_ts-cs.py",
+      "source": "ts",
+      "target": "cs",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_ts-cs.py"
+    },
+    "cs->java": {
+      "file": "adapter_cs-java.py",
+      "source": "cs",
+      "target": "java",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cs-java.py"
+    },
+    "java->kotlin": {
+      "file": "adapter_java-kotlin.py",
+      "source": "java",
+      "target": "kotlin",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_java-kotlin.py"
+    },
+    "kotlin->swift": {
+      "file": "adapter_kotlin-swift.py",
+      "source": "kotlin",
+      "target": "swift",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_kotlin-swift.py"
+    },
+    "swift->cpp": {
+      "file": "adapter_swift-cpp.py",
+      "source": "swift",
+      "target": "cpp",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_swift-cpp.py"
+    },
+    "cpp->python": {
+      "file": "adapter_cpp-python.py",
+      "source": "cpp",
+      "target": "python",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cpp-python.py"
+    },
+    "rust->unknown": {
+      "file": "adapter_rust.py",
+      "source": "rust",
+      "target": "unknown",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_rust.py"
+    },
+    "cpp->cs": {
+      "file": "adapter_cpp-cs.py",
+      "source": "cpp",
+      "target": "cs",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cpp-cs.py"
+    },
+    "cpp->go": {
+      "file": "adapter_cpp-go.py",
+      "source": "cpp",
+      "target": "go",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cpp-go.py"
+    },
+    "cpp->java": {
+      "file": "adapter_cpp-java.py",
+      "source": "cpp",
+      "target": "java",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cpp-java.py"
+    },
+    "cpp->js": {
+      "file": "adapter_cpp-js.py",
+      "source": "cpp",
+      "target": "js",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cpp-js.py"
+    },
+    "cpp->kotlin": {
+      "file": "adapter_cpp-kotlin.py",
+      "source": "cpp",
+      "target": "kotlin",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cpp-kotlin.py"
+    },
+    "cpp->shell": {
+      "file": "adapter_cpp-shell.py",
+      "source": "cpp",
+      "target": "shell",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cpp-shell.py"
+    },
+    "cpp->swift": {
+      "file": "adapter_cpp-swift.py",
+      "source": "cpp",
+      "target": "swift",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cpp-swift.py"
+    },
+    "cpp->ts": {
+      "file": "adapter_cpp-ts.py",
+      "source": "cpp",
+      "target": "ts",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cpp-ts.py"
+    },
+    "cs->cpp": {
+      "file": "adapter_cs-cpp.py",
+      "source": "cs",
+      "target": "cpp",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cs-cpp.py"
+    },
+    "cs->go": {
+      "file": "adapter_cs-go.py",
+      "source": "cs",
+      "target": "go",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cs-go.py"
+    },
+    "cs->js": {
+      "file": "adapter_cs-js.py",
+      "source": "cs",
+      "target": "js",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cs-js.py"
+    },
+    "cs->kotlin": {
+      "file": "adapter_cs-kotlin.py",
+      "source": "cs",
+      "target": "kotlin",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cs-kotlin.py"
+    },
+    "cs->python": {
+      "file": "adapter_cs-python.py",
+      "source": "cs",
+      "target": "python",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cs-python.py"
+    },
+    "cs->rust": {
+      "file": "adapter_cs-rust.py",
+      "source": "cs",
+      "target": "rust",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cs-rust.py"
+    },
+    "cs->shell": {
+      "file": "adapter_cs-shell.py",
+      "source": "cs",
+      "target": "shell",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cs-shell.py"
+    },
+    "cs->swift": {
+      "file": "adapter_cs-swift.py",
+      "source": "cs",
+      "target": "swift",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cs-swift.py"
+    },
+    "cs->ts": {
+      "file": "adapter_cs-ts.py",
+      "source": "cs",
+      "target": "ts",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_cs-ts.py"
+    },
+    "go->cpp": {
+      "file": "adapter_go-cpp.py",
+      "source": "go",
+      "target": "cpp",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_go-cpp.py"
+    },
+    "go->cs": {
+      "file": "adapter_go-cs.py",
+      "source": "go",
+      "target": "cs",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_go-cs.py"
+    },
+    "go->java": {
+      "file": "adapter_go-java.py",
+      "source": "go",
+      "target": "java",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_go-java.py"
+    },
+    "go->kotlin": {
+      "file": "adapter_go-kotlin.py",
+      "source": "go",
+      "target": "kotlin",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_go-kotlin.py"
+    },
+    "go->python": {
+      "file": "adapter_go-python.py",
+      "source": "go",
+      "target": "python",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_go-python.py"
+    },
+    "go->rust": {
+      "file": "adapter_go-rust.py",
+      "source": "go",
+      "target": "rust",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_go-rust.py"
+    },
+    "go->shell": {
+      "file": "adapter_go-shell.py",
+      "source": "go",
+      "target": "shell",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_go-shell.py"
+    },
+    "go->swift": {
+      "file": "adapter_go-swift.py",
+      "source": "go",
+      "target": "swift",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_go-swift.py"
+    },
+    "go->ts": {
+      "file": "adapter_go-ts.py",
+      "source": "go",
+      "target": "ts",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_go-ts.py"
+    },
+    "java->cpp": {
+      "file": "adapter_java-cpp.py",
+      "source": "java",
+      "target": "cpp",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_java-cpp.py"
+    },
+    "java->cs": {
+      "file": "adapter_java-cs.py",
+      "source": "java",
+      "target": "cs",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_java-cs.py"
+    },
+    "java->go": {
+      "file": "adapter_java-go.py",
+      "source": "java",
+      "target": "go",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_java-go.py"
+    },
+    "java->js": {
+      "file": "adapter_java-js.py",
+      "source": "java",
+      "target": "js",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_java-js.py"
+    },
+    "java->python": {
+      "file": "adapter_java-python.py",
+      "source": "java",
+      "target": "python",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_java-python.py"
+    },
+    "java->rust": {
+      "file": "adapter_java-rust.py",
+      "source": "java",
+      "target": "rust",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_java-rust.py"
+    },
+    "java->shell": {
+      "file": "adapter_java-shell.py",
+      "source": "java",
+      "target": "shell",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_java-shell.py"
+    },
+    "java->swift": {
+      "file": "adapter_java-swift.py",
+      "source": "java",
+      "target": "swift",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_java-swift.py"
+    },
+    "java->ts": {
+      "file": "adapter_java-ts.py",
+      "source": "java",
+      "target": "ts",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_java-ts.py"
+    },
+    "js->cpp": {
+      "file": "adapter_js-cpp.py",
+      "source": "js",
+      "target": "cpp",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_js-cpp.py"
+    },
+    "js->cs": {
+      "file": "adapter_js-cs.py",
+      "source": "js",
+      "target": "cs",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_js-cs.py"
+    },
+    "js->go": {
+      "file": "adapter_js-go.py",
+      "source": "js",
+      "target": "go",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_js-go.py"
+    },
+    "js->java": {
+      "file": "adapter_js-java.py",
+      "source": "js",
+      "target": "java",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_js-java.py"
+    },
+    "js->kotlin": {
+      "file": "adapter_js-kotlin.py",
+      "source": "js",
+      "target": "kotlin",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_js-kotlin.py"
+    },
+    "js->python": {
+      "file": "adapter_js-python.py",
+      "source": "js",
+      "target": "python",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_js-python.py"
+    },
+    "js->rust": {
+      "file": "adapter_js-rust.py",
+      "source": "js",
+      "target": "rust",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_js-rust.py"
+    },
+    "js->shell": {
+      "file": "adapter_js-shell.py",
+      "source": "js",
+      "target": "shell",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_js-shell.py"
+    },
+    "js->swift": {
+      "file": "adapter_js-swift.py",
+      "source": "js",
+      "target": "swift",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_js-swift.py"
+    },
+    "kotlin->cpp": {
+      "file": "adapter_kotlin-cpp.py",
+      "source": "kotlin",
+      "target": "cpp",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_kotlin-cpp.py"
+    },
+    "kotlin->cs": {
+      "file": "adapter_kotlin-cs.py",
+      "source": "kotlin",
+      "target": "cs",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_kotlin-cs.py"
+    },
+    "kotlin->go": {
+      "file": "adapter_kotlin-go.py",
+      "source": "kotlin",
+      "target": "go",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_kotlin-go.py"
+    },
+    "kotlin->java": {
+      "file": "adapter_kotlin-java.py",
+      "source": "kotlin",
+      "target": "java",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_kotlin-java.py"
+    },
+    "kotlin->js": {
+      "file": "adapter_kotlin-js.py",
+      "source": "kotlin",
+      "target": "js",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_kotlin-js.py"
+    },
+    "kotlin->python": {
+      "file": "adapter_kotlin-python.py",
+      "source": "kotlin",
+      "target": "python",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_kotlin-python.py"
+    },
+    "kotlin->rust": {
+      "file": "adapter_kotlin-rust.py",
+      "source": "kotlin",
+      "target": "rust",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_kotlin-rust.py"
+    },
+    "kotlin->shell": {
+      "file": "adapter_kotlin-shell.py",
+      "source": "kotlin",
+      "target": "shell",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_kotlin-shell.py"
+    },
+    "kotlin->ts": {
+      "file": "adapter_kotlin-ts.py",
+      "source": "kotlin",
+      "target": "ts",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_kotlin-ts.py"
+    },
+    "python->cpp": {
+      "file": "adapter_python-cpp.py",
+      "source": "python",
+      "target": "cpp",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_python-cpp.py"
+    },
+    "python->cs": {
+      "file": "adapter_python-cs.py",
+      "source": "python",
+      "target": "cs",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_python-cs.py"
+    },
+    "python->go": {
+      "file": "adapter_python-go.py",
+      "source": "python",
+      "target": "go",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_python-go.py"
+    },
+    "python->java": {
+      "file": "adapter_python-java.py",
+      "source": "python",
+      "target": "java",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_python-java.py"
+    },
+    "python->js": {
+      "file": "adapter_python-js.py",
+      "source": "python",
+      "target": "js",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_python-js.py"
+    },
+    "python->kotlin": {
+      "file": "adapter_python-kotlin.py",
+      "source": "python",
+      "target": "kotlin",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_python-kotlin.py"
+    },
+    "python->shell": {
+      "file": "adapter_python-shell.py",
+      "source": "python",
+      "target": "shell",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_python-shell.py"
+    },
+    "python->swift": {
+      "file": "adapter_python-swift.py",
+      "source": "python",
+      "target": "swift",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_python-swift.py"
+    },
+    "python->ts": {
+      "file": "adapter_python-ts.py",
+      "source": "python",
+      "target": "ts",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_python-ts.py"
+    },
+    "rust->cpp": {
+      "file": "adapter_rust-cpp.py",
+      "source": "rust",
+      "target": "cpp",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_rust-cpp.py"
+    },
+    "rust->cs": {
+      "file": "adapter_rust-cs.py",
+      "source": "rust",
+      "target": "cs",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_rust-cs.py"
+    },
+    "rust->java": {
+      "file": "adapter_rust-java.py",
+      "source": "rust",
+      "target": "java",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_rust-java.py"
+    },
+    "rust->js": {
+      "file": "adapter_rust-js.py",
+      "source": "rust",
+      "target": "js",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_rust-js.py"
+    },
+    "rust->kotlin": {
+      "file": "adapter_rust-kotlin.py",
+      "source": "rust",
+      "target": "kotlin",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_rust-kotlin.py"
+    },
+    "rust->python": {
+      "file": "adapter_rust-python.py",
+      "source": "rust",
+      "target": "python",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_rust-python.py"
+    },
+    "rust->shell": {
+      "file": "adapter_rust-shell.py",
+      "source": "rust",
+      "target": "shell",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_rust-shell.py"
+    },
+    "rust->swift": {
+      "file": "adapter_rust-swift.py",
+      "source": "rust",
+      "target": "swift",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_rust-swift.py"
+    },
+    "rust->ts": {
+      "file": "adapter_rust-ts.py",
+      "source": "rust",
+      "target": "ts",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_rust-ts.py"
+    },
+    "shell->cpp": {
+      "file": "adapter_shell-cpp.py",
+      "source": "shell",
+      "target": "cpp",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_shell-cpp.py"
+    },
+    "shell->cs": {
+      "file": "adapter_shell-cs.py",
+      "source": "shell",
+      "target": "cs",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_shell-cs.py"
+    },
+    "shell->go": {
+      "file": "adapter_shell-go.py",
+      "source": "shell",
+      "target": "go",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_shell-go.py"
+    },
+    "shell->java": {
+      "file": "adapter_shell-java.py",
+      "source": "shell",
+      "target": "java",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_shell-java.py"
+    },
+    "shell->js": {
+      "file": "adapter_shell-js.py",
+      "source": "shell",
+      "target": "js",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_shell-js.py"
+    },
+    "shell->kotlin": {
+      "file": "adapter_shell-kotlin.py",
+      "source": "shell",
+      "target": "kotlin",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_shell-kotlin.py"
+    },
+    "shell->python": {
+      "file": "adapter_shell-python.py",
+      "source": "shell",
+      "target": "python",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_shell-python.py"
+    },
+    "shell->rust": {
+      "file": "adapter_shell-rust.py",
+      "source": "shell",
+      "target": "rust",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_shell-rust.py"
+    },
+    "shell->swift": {
+      "file": "adapter_shell-swift.py",
+      "source": "shell",
+      "target": "swift",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_shell-swift.py"
+    },
+    "shell->ts": {
+      "file": "adapter_shell-ts.py",
+      "source": "shell",
+      "target": "ts",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_shell-ts.py"
+    },
+    "swift->cs": {
+      "file": "adapter_swift-cs.py",
+      "source": "swift",
+      "target": "cs",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_swift-cs.py"
+    },
+    "swift->go": {
+      "file": "adapter_swift-go.py",
+      "source": "swift",
+      "target": "go",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_swift-go.py"
+    },
+    "swift->java": {
+      "file": "adapter_swift-java.py",
+      "source": "swift",
+      "target": "java",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_swift-java.py"
+    },
+    "swift->js": {
+      "file": "adapter_swift-js.py",
+      "source": "swift",
+      "target": "js",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_swift-js.py"
+    },
+    "swift->kotlin": {
+      "file": "adapter_swift-kotlin.py",
+      "source": "swift",
+      "target": "kotlin",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_swift-kotlin.py"
+    },
+    "swift->python": {
+      "file": "adapter_swift-python.py",
+      "source": "swift",
+      "target": "python",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_swift-python.py"
+    },
+    "swift->rust": {
+      "file": "adapter_swift-rust.py",
+      "source": "swift",
+      "target": "rust",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_swift-rust.py"
+    },
+    "swift->shell": {
+      "file": "adapter_swift-shell.py",
+      "source": "swift",
+      "target": "shell",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_swift-shell.py"
+    },
+    "swift->ts": {
+      "file": "adapter_swift-ts.py",
+      "source": "swift",
+      "target": "ts",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_swift-ts.py"
+    },
+    "ts->cpp": {
+      "file": "adapter_ts-cpp.py",
+      "source": "ts",
+      "target": "cpp",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_ts-cpp.py"
+    },
+    "ts->go": {
+      "file": "adapter_ts-go.py",
+      "source": "ts",
+      "target": "go",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_ts-go.py"
+    },
+    "ts->java": {
+      "file": "adapter_ts-java.py",
+      "source": "ts",
+      "target": "java",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_ts-java.py"
+    },
+    "ts->js": {
+      "file": "adapter_ts-js.py",
+      "source": "ts",
+      "target": "js",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_ts-js.py"
+    },
+    "ts->kotlin": {
+      "file": "adapter_ts-kotlin.py",
+      "source": "ts",
+      "target": "kotlin",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_ts-kotlin.py"
+    },
+    "ts->python": {
+      "file": "adapter_ts-python.py",
+      "source": "ts",
+      "target": "python",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_ts-python.py"
+    },
+    "ts->rust": {
+      "file": "adapter_ts-rust.py",
+      "source": "ts",
+      "target": "rust",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_ts-rust.py"
+    },
+    "ts->shell": {
+      "file": "adapter_ts-shell.py",
+      "source": "ts",
+      "target": "shell",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_ts-shell.py"
+    },
+    "ts->swift": {
+      "file": "adapter_ts-swift.py",
+      "source": "ts",
+      "target": "swift",
+      "path": "/data/data/com.termux/files/home/PCS/core/interconnect/a2a_hub/adapters/adapter_ts-swift.py"
+    }
+  }
+}

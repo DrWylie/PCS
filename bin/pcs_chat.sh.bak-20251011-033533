@@ -1,0 +1,25 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Phoenix Crystal Systems - PCS Local Chat Interface
+# File: ~/PCS/bin/pcs_chat.sh
+
+echo "=========================================="
+echo " Phoenix Crystal Systems: Local Chat"
+echo "=========================================="
+echo "[*] Chat session started at: $(date)"
+echo ""
+
+# Check Python and required file
+PYTHON_SCRIPT="$HOME/PCS/pcs_chat.py"
+
+if [[ ! -f "$PYTHON_SCRIPT" ]]; then
+  echo "✗ Chat backend not found: $PYTHON_SCRIPT"
+  echo "Please ensure pcs_chat.py exists in PCS root."
+  exit 1
+fi
+
+# Launch Python chat interface
+echo "[*] Launching PCS chat backend..."
+python3 "$PYTHON_SCRIPT"
+
+echo ""
+echo "[✓] PCS chat session ended at: $(date)"

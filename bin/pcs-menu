@@ -1,0 +1,33 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+while :; do
+  clear
+  echo "================= PCS Menu ================="
+  echo "1) System health summary"
+  echo "2) File managers (ranger/mc)"
+  echo "3) Start SSH (8022) / Show IP"
+  echo "4) Cloud Sync Hub"
+  echo "5) Cloud Recovery"
+  echo "6) Cloud Backups (restic)"
+  echo "7) Activate Python R&D venv"
+  echo "8) Quick diagnostics report"
+  echo "9) Build Index (Baseline)"
+  echo "10) Run Audit (Compare vs Baseline)"
+  echo "0) Exit"
+  echo "============================================"
+  read -rp "Select: " ans
+  case "${ans:-}" in
+    1) termux-info || true; echo; ps -o pid,user,pcpu,pmem,stat,cmd --sort=-pcpu | head -n 15; echo; df -h; echo; ip addr || true; read -rp "Enter..." _;;
+    2) command -v ranger >/dev/null && ranger || mc;;
+    3) sv up sshd 2>/dev/null || sshd -p 8022; echo "IPs:"; ip -4 addr show | awk '/inet /{print $2}'; read -rp "Enter..." _;;
+    4) "$HOME/cloud_hub.sh";;
+    5) "$HOME/cloud_recover.sh";;
+    6) "$HOME/bin/cloud_backup.sh";;
+    7) echo "source ~/venv/rnd/bin/activate  # exit with: deactivate"; read -rp "Enter..." _;;
+    8) bash "$HOME/bin/diag_quick.sh"; read -rp "Enter..." _;;
+    9) "$HOME/bin/index_env.sh"; read -rp "Enter..." _;;
+    10) "$HOME/bin/audit_env.sh"; read -rp "Enter..." _;;
+    0) exit 0;;
+    *) echo "Invalid"; sleep 1;;
+  esac
+done

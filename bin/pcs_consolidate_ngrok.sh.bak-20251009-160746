@@ -1,0 +1,17 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# PCS ngrok Consolidation + Cleanup
+
+NGROK_CFG="$HOME/.ngrok2/ngrok.yml"
+LOG_DIR="$HOME/PCS/logs"
+mkdir -p "$LOG_DIR"
+
+# --- 1. Delete logs and temp files in ngrok dir ---
+find "$HOME/.ngrok2" -type f \( -name "*.log" -o -name "*.tmp" -o -name "*.bak" \) -delete
+
+# --- 2. Deduplicate ngrok config entries ---
+if [ -f "$NGROK_CFG" ]; then
+  awk '!a[$0]++' "$NGROK_CFG" > "$NGROK_CFG.tmp" && mv "$NGROK_CFG.tmp" "$NGROK_CFG"
+  echo "[PCS] ngrok config consolidated." | tee -a "$LOG_DIR/ngrok_consolidate.log"
+else
+  echo "[PCS] No ngrok config found." | tee -a "$LOG_DIR/ngrok_consolidate.log"
+fi

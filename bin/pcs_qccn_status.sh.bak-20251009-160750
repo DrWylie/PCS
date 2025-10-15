@@ -1,0 +1,3 @@
+#!/data/data/com.termux/files/usr/bin/bash
+LOG=~/PCS/logs/pcs_qccn_status.log
+echo "[PCS] QCCN status check stub running at $(date)" | tee -a "$LOG"

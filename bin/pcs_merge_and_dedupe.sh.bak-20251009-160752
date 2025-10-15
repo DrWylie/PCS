@@ -1,0 +1,32 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# PCS — Import, Merge, and Deduplicate
+
+SRC="/storage/emulated/0/PCS"
+DEST="$HOME/PCS"
+
+echo "[PCS] Import from $SRC"
+echo "[PCS] Destination $DEST"
+echo
+
+# Step 1: Copy all files (preserve structure, skip identical)
+rsync -avh "$SRC/" "$DEST/"
+
+# Step 2: Deduplicate inside PCS
+echo "[PCS] Removing duplicates (keeping newest versions)..."
+
+# Find duplicate files by name, compare and keep newest
+find "$DEST" -type f | while read -r file; do
+    basename=$(basename "$file")
+    matches=$(find "$DEST" -type f -name "$basename")
+    newest=$(ls -t $matches 2>/dev/null | head -n1)
+    for dup in $matches; do
+        if [ "$dup" != "$newest" ]; then
+            echo "[DEL] $dup"
+            rm -f "$dup"
+        fi
+    done
+done
+
+echo
+echo "[PCS] Merge + deduplication complete."
+du -sh "$DEST"

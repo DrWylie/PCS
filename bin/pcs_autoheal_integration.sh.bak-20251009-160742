@@ -1,0 +1,24 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# PCS Auto-Heal + Deep Repair Integration
+# Runs as part of the evolve cycle
+
+LOG=~/PCS/logs/autoheal_integration.log
+mkdir -p ~/PCS/logs
+
+echo "=== PCS Auto-Heal + Deep Repair Integration ===" | tee -a "$LOG"
+date | tee -a "$LOG"
+
+# Step 1: Run a normal auto-heal pass
+echo "[PCS] ▶ Running Auto-Heal Pass..." | tee -a "$LOG"
+~/PCS/bin/pcs_autoheal_pass.sh >> "$LOG" 2>&1
+
+# Step 2: Immediately follow with Deep Repair
+echo "[PCS] ▶ Running Deep Repair Harness..." | tee -a "$LOG"
+~/PCS/bin/pcs_deep_repair.sh >> "$LOG" 2>&1
+
+# Step 3: Report back
+if [ $? -eq 0 ]; then
+    echo "[PCS] ✅ Auto-Heal Integration cycle complete." | tee -a "$LOG"
+else
+    echo "[PCS] ⚠ Integration finished with errors — check logs." | tee -a "$LOG"
+fi

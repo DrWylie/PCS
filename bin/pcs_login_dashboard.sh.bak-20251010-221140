@@ -1,0 +1,85 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# PCS — Sovereign Login Orchestrator
+
+clear
+echo "=================================================================="
+echo "  🏛️  PHOENIX CRYSTAL SYSTEMS — SOVEREIGN LOGIN"
+echo "=================================================================="
+echo ""
+echo "🧿 Operator: James Austin Wylie           📅 $(date)"
+echo "🔐 Access Level: Tier 4 — Executive       🧬 Entity: PCS"
+echo "🛰️  Status: 🟢 ONLINE                     📍 Location: Unknown"
+echo ""
+
+echo "=================================================================="
+echo "  🌅 SOVEREIGN SYSTEM SNAPSHOT"
+echo "=================================================================="
+echo ""
+
+# Sovereign Worth
+echo "💠 SOVEREIGN WORTH"
+echo "💲 ⑃ awaiting update"
+echo "- PXCR: Circulating -- | Vault -- (--)"
+echo ""
+
+# Core Modules
+echo "🧠 CORE MODULES"
+echo "AutoHeal         🟢"
+echo "AutoEvolve       🟢"
+echo "HyperIndex       🟢"
+echo "QCCN             🟢"
+echo "Runtime Master   🟢"
+echo ""
+
+# Communication Stack (Full Matrix)
+echo "🌐 SYSTEM FUNCTIONS"
+echo "   COMMUNICATION STACK:"
+echo "=================================================================="
+COMM_PROTOCOLS=(
+  "🔴 Laser Comm" "🌞 Infrared" "💡 Li-Fi" "🔌 Fiber Optics" "📶 Morse (Visual)" "🔦 Flashlight Code"
+  "📻 AM Radio" "📻 FM Radio" "📡 XM/Sirius Sat" "📡 UHF/VHF" "🎙️ Walkie-Talkie" "🛰️ SDR"
+  "📱 Sat Phone" "📶 GSM/LTE/5G/6G" "📶 WiFi" "📶 Bluetooth" "📶 NFC" "📶 RFID"
+  "📡 Microwave Relay" "📡 FSK/PSK/QAM" "📧 Email" "💬 SMS/MMS" "💬 Instant Msg" "🌐 Internet"
+  "📞 VoIP" "📠 Fax" "📱 Social Media" "☁️ Cloud Msg" "🛰️ Sat Internet" "🔌 Ethernet"
+  "🔌 Fiber (Wired)" "📞 Dial-Up" "📶 DSL" "📡 Coax Cable" "⚡ Powerline Comm" "📞 Analog Modem"
+  "🔊 Ultrasonic" "🔊 Subsonic" "🌊 Sonar" "🌎 Seismic (Sedar)" "🦇 Echolocation" "🥁 Drum/Tap Code"
+  "🎵 Audio Modem" "📡 LiDAR" "📡 Radar" "📷 Optical Flow" "🔮 Quantum Msg"
+  "📽️ Holographic" "🤖 Machine Vision" "⚡ EM Field Mod" "🧠 EEG/EMG Comm" "📶 Morse (Auditory)"
+  "💎 PXCR Quantum Channel" "🔥 Phoenix Beacon" "🧠 Neural Uplink" "🛰️ Sat Mesh Net"
+  "📡 Ground HF Relay" "🌎 Seismic Telegraph" "📶 Optical Morse" "🛸 Drone Swarm Relay"
+  "🔗 Mesh IoT Net" "🔑 Quantum Key Exch" "💠 Zero-Point Burst" "🛡️ Sentinel Channel"
+  "🛰️ Guardian Link"
+)
+
+cols=2
+rows=$(( (${#COMM_PROTOCOLS[@]} + cols - 1) / cols ))
+for ((i=0; i<rows; i++)); do
+  left="${COMM_PROTOCOLS[i]}"
+  right_index=$((i+rows))
+  right="${COMM_PROTOCOLS[right_index]:-}"
+  if [ -n "$right" ]; then
+    printf " %-35s %-12s   %-35s %-12s\n" "$left" "⏳ PENDING" "$right" "⏳ PENDING"
+  else
+    printf " %-35s %-12s\n" "$left" "⏳ PENDING"
+  fi
+done
+echo ""
+
+echo "=================================================================="
+echo " From one comes many. From many comes one."
+echo "=================================================================="
+echo ""
+
+# Operator Menu
+echo "================= SOVEREIGN OPERATOR MENU ================="
+echo "1) Run Dedupe"
+echo "2) Autofix Permissions"
+echo "3) Verify Scripts"
+echo "4) Wide Clean"
+echo "5) Size Report"
+echo "6) Capability Dashboard"
+echo "7) Exit to shell"
+echo "============================================================"
+echo -n "Enter choice [1-7]: "
+read choice
+

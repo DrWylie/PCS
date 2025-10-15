@@ -1,0 +1,9 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# PCS QCCN Unit 03
+
+LOG=~/PCS/logs/qccn_03.log
+echo "[PCS QCCN-03] Starting QCCN node 03" | tee -a "$LOG"
+while true; do
+    echo "[PCS QCCN-03] Heartbeat: $(date)" >> "$LOG"
+    sleep 300
+done

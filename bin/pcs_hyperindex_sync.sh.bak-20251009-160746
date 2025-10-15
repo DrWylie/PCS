@@ -1,0 +1,3 @@
+#!/data/data/com.termux/files/usr/bin/bash
+LOG=~/PCS/logs/pcs_hyperindex_sync.log
+echo "[PCS] Hyperindex sync stub running at $(date)" | tee -a "$LOG"

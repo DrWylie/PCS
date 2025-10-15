@@ -1,0 +1,3 @@
+#!/data/data/com.termux/files/usr/bin/bash
+LOG=~/PCS/logs/pcs_state_dump.log
+echo "[PCS] State dump stub running at $(date)" | tee -a "$LOG"

@@ -1,0 +1,5 @@
+Phoenix:/data/data/com.termux/files/home/PCS/brain/AI/Phoenix
+Ollama:/data/data/com.termux/files/home/PCS/brain/AI/ollama
+Mistral:/data/data/com.termux/files/home/PCS/brain/AI/mistral
+Whisper:/data/data/com.termux/files/home/PCS/brain/AI/whisper
+Vosk:/data/data/com.termux/files/home/PCS/brain/AI/vosk

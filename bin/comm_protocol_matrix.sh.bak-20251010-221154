@@ -1,0 +1,87 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# ======================================================================
+# 🛰️  PHOENIX CRYSTAL SYSTEMS — Sovereign Communications Integration Matrix
+# COMM_PROTOCOL_MATRIX.SH — v3.0 (Full Live Status)
+# ======================================================================
+
+COMM_MODULES=(
+  "AM_Radio" "FM_Radio" "CB_Radio" "HAM_Radio" "Walkie_Talkie"
+  "Satellite_Radio" "XM_Radio" "LoRa" "Bluetooth" "WiFi"
+  "Zigbee" "Z-Wave" "LTE_5G" "GSM_3G" "NFC" "RFID" "VHF_UHF"
+  "POTS" "DSL" "Coaxial_Cable" "Ethernet" "Fiber_Optic"
+  "RS232" "USB" "HDMI_CEC"
+  "Internet" "Email" "SMS" "MMS" "RCS" "VoiceOverIP"
+  "Instant_Messaging" "IRC" "API_Webhooks" "SSH_SFTP_SCP" "Telnet" "VPN"
+  "Morse_Code" "Signal_Flags" "Flashlight_Blink" "LiDAR"
+  "Infrared" "Laser_Transmission" "QRCode" "Barcode"
+  "Sonar" "Echolocation" "Audio_Tones" "DTMF" "Whistle_Clap"
+  "SEDAR" "Footstep_Detection" "Vibration_Message" "Pressure_Pad"
+  "Fax" "Pager" "Analog_TV" "Analog_Video" "Shortwave"
+  "Field_Radio" "Weather_Band"
+  "Phoenix_Beacon" "PCS_SecureMesh" "SkyElevator_Uplink"
+  "PXCR_Quantum_Channel" "Quantum_Containment_Uplink" "Sentinel_Pulse_Sync"
+)
+
+declare -A MODULE_STATUS
+
+# === Detection Functions ===
+check_wifi() {
+  termux-wifi-connectioninfo 2>/dev/null | grep -q '"ssid"' && echo "✅ ONLINE" || echo "❌ OFFLINE"
+}
+check_bluetooth() {
+  termux-bt 2>/dev/null | grep -q 'enabled' && echo "🟡 READY" || echo "❌ OFFLINE"
+}
+check_internet() {
+  ping -c1 -W1 8.8.8.8 >/dev/null 2>&1 && echo "✅ ONLINE" || echo "❌ OFFLINE"
+}
+check_vpn() {
+  ip route 2>/dev/null | grep -q "tun0" && echo "✅ ONLINE" || echo "❌ OFFLINE"
+}
+check_ethernet() {
+  ip addr 2>/dev/null | grep -q "eth0" && echo "✅ CONNECTED" || echo "❌ OFFLINE"
+}
+check_usb() {
+  lsusb 2>/dev/null | grep -q . && echo "🟡 DETECTED" || echo "❌ NONE"
+}
+
+# === PCS Status Hook (for integrated modules) ===
+check_pcs() {
+  module="$1"
+  status_file="$HOME/PCS/status/${module}.status"
+  if [ -f "$status_file" ]; then
+    cat "$status_file"
+  else
+    echo "❌ OFFLINE"
+  fi
+}
+
+# === Initialize all modules OFFLINE ===
+for mod in "${COMM_MODULES[@]}"; do
+  MODULE_STATUS["$mod"]="❌ OFFLINE"
+done
+
+# === Run system checks ===
+MODULE_STATUS["WiFi"]=$(check_wifi)
+MODULE_STATUS["Bluetooth"]=$(check_bluetooth)
+MODULE_STATUS["Internet"]=$(check_internet)
+MODULE_STATUS["VPN"]=$(check_vpn)
+MODULE_STATUS["Ethernet"]=$(check_ethernet)
+MODULE_STATUS["USB"]=$(check_usb)
+
+# === Apply PCS Hooks for internal systems ===
+for special in Phoenix_Beacon PCS_SecureMesh SkyElevator_Uplink PXCR_Quantum_Channel Quantum_Containment_Uplink Sentinel_Pulse_Sync; do
+  MODULE_STATUS["$special"]=$(check_pcs "$special")
+done
+
+# === Logging ===
+LOG="$HOME/PCS/logs/comm_matrix.log"
+mkdir -p "$(dirname "$LOG")"
+echo "=== 📡 Sovereign Comms Matrix Snapshot — $(date) ===" | tee "$LOG"
+
+for mod in "${COMM_MODULES[@]}"; do
+  status="${MODULE_STATUS[$mod]}"
+  echo "$mod — $status" | tee -a "$LOG"
+done
+
+echo -e "\n🧿 PCS Communications Matrix Sync Complete." | tee -a "$LOG"
+exit 0

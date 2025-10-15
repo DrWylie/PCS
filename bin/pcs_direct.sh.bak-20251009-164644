@@ -1,0 +1,12 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+# PCS Direct Terminal — minimal startup, no menus
+cd ~/PCS || { echo "PCS folder missing"; exit 1; }
+# Ensure basic environment
+export PATH="$HOME/PCS/bin:$PATH"
+echo "=== PCS Direct Terminal ==="
+exec $SHELL
+
+# === BEGIN BODY ===
+
+# === END BODY ===

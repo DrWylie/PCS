@@ -1,0 +1,29 @@
+{"status": "error", "detail": "Adapter missing for python->shell"}
+{"status": "error", "detail": "Adapter missing for python->shell"}
+{"status": "error", "detail": "Adapter missing for python->shell"}
+{"status": "error", "detail": "No module named 'adapter_python'"}
+{"status": "ok", "source": "python", "target": "shell", "timestamp": "2025-10-14T05:29:40.628423", "translated": "# Unhandled Shell -> Python translation for: print(42)"}
+{"status": "ok", "source": "python", "target": "shell", "timestamp": "2025-10-14T05:31:35.914589", "translated": "# Unhandled Shell -> Python translation for: print(42)"}
+{"status": "ok", "source": "python", "target": "cpp", "timestamp": "2025-10-14T05:33:23.561892", "translated": "#include <iostream>\nint main() { std::cout << 42 << std::endl; return 0; }"}
+{"status": "ok", "source": "python", "target": "cpp", "timestamp": "2025-10-14T05:37:35.091514", "translated": "#include <iostream>\nint main() { std::cout << 42 << std::endl; return 0; }"}
+{"status": "ok", "source": "python", "target": "js", "timestamp": "2025-10-14T05:40:36.969099", "translated": "console.log(42);"}
+{"status": "ok", "source": "js", "target": "python", "timestamp": "2025-10-14T05:41:18.979594", "translated": "# Unhandled translation for: console.log(42);"}
+{"status": "ok", "source": "js", "target": "python", "timestamp": "2025-10-14T05:43:32.325862", "translated": "# Unhandled translation for: console.log(42);"}
+{"status": "ok", "source": "js", "target": "python", "timestamp": "2025-10-14T05:44:43.381358", "translated": "# Unhandled translation for: console.log(42);"}
+{"status": "ok", "source": "js", "target": "python", "timestamp": "2025-10-14T05:47:06.191153", "translated": "# Unhandled translation for: console.log(42);"}
+{"status": "ok", "source": "js", "target": "python", "timestamp": "2025-10-14T05:48:57.496024", "translated": "# Unhandled translation for: console.log(42);"}
+{"status": "ok", "source": "js", "target": "python", "timestamp": "2025-10-14T05:50:03.041579", "translated": "# Unhandled translation for: console.log(42);"}
+{"status": "ok", "source": "js", "target": "python", "timestamp": "2025-10-14T05:51:01.697929", "translated": "# Unhandled translation for: console.log(42);"}
+{"status": "ok", "source": "js", "target": "python", "timestamp": "2025-10-14T05:53:03.122725", "translated": "# Unhandled translation for: console.log(42);"}
+{"status": "error", "detail": "'str' object has no attribute 'get'"}
+{"status": "error", "detail": "'str' object has no attribute 'get'"}
+{"status": "error", "detail": "'str' object has no attribute 'get'"}
+{"status": "error", "detail": "'str' object has no attribute 'get'"}
+{"status": "error", "detail": "No module named 'adapter_rust'"}
+{"status": "error", "detail": "No module named 'adapter_rust'"}
+{"status": "error", "detail": "'dict' object has no attribute 'strip'"}
+{"status": "ok", "source": "python", "target": "rust", "reverse_available": false, "timestamp": "2025-10-14T06:44:47.029006+00:00", "translated": "fn main() { println!(\"{}\", ); }"}
+{"status": "ok", "source": "python", "target": "rust", "reverse_available": false, "timestamp": "2025-10-14T06:47:08.942576+00:00", "translated": "fn main() { println!(\"{}\", ); }"}
+{"status": "ok", "source": "python", "target": "rust", "reverse_available": false, "timestamp": "2025-10-14T06:56:36.631472+00:00", "translated": "fn main() { println!(\"{}\", 42); }"}
+{"status": "ok", "source": "python", "target": "rust", "reverse_available": false, "timestamp": "2025-10-14T06:58:20.042297+00:00", "translated": "fn main() { println!(\"{}\", 42); }"}
+{"status": "ok", "source": "science", "target": "engineering", "reverse_available": false, "timestamp": "2025-10-14T07:22:37.790338+00:00", "translated": "E=mc^2"}

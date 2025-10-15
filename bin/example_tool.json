@@ -1,0 +1,7 @@
+{
+  "name": "example_tool",
+  "input": "string",
+  "output": "log entry",
+  "side_effects": "writes to ledger",
+  "risk": "low"
+}

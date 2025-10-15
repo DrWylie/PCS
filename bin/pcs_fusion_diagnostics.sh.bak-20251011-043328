@@ -1,0 +1,26 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+# PCS — Model Fusion Diagnostics
+
+FUSION_DIR="$HOME/PCS/tmp/fusion"
+LOG="$HOME/PCS/logs/fusion_diagnostics.log"
+
+echo "=== PCS Fusion Diagnostic $(date) ===" | tee -a "$LOG"
+echo "Analyzing fusion output in: $FUSION_DIR" | tee -a "$LOG"
+
+# Count fused files
+find "$FUSION_DIR" -type f | wc -l | awk '{print "Total fused files:", $1}' | tee -a "$LOG"
+
+# Show largest files and total size
+du -ah "$FUSION_DIR" | sort -rh | head -20 | tee -a "$LOG"
+du -sh "$FUSION_DIR" | tee -a "$LOG"
+
+# Compute checksums for integrity
+echo "--- Generating SHA256 checksums ---" | tee -a "$LOG"
+sha256sum "$FUSION_DIR"/* 2>/dev/null | tee -a "$LOG"
+
+echo "=== Fusion diagnostic complete ===" | tee -a "$LOG"
+
+# === BEGIN BODY ===
+
+# === END BODY ===

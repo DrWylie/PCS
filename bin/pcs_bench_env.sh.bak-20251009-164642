@@ -1,0 +1,12 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+
+mkdir -p ~/PCS/logs/bench ~/PCS/bench/data ~/PCS/bench/tmp
+echo "[*] Bench env ready at $(date)"
+echo "logs: ~/PCS/logs/bench"
+echo "data: ~/PCS/bench/data"
+echo "tmp : ~/PCS/bench/tmp"
+
+# === BEGIN BODY ===
+
+# === END BODY ===

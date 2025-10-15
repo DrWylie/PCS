@@ -1,0 +1,43 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# PCSHELP — Interactive Command Catalog / Help Directory for PCS
+
+CATALOG_DIR="$HOME/PCS/catalog"
+CATALOG_FILE="$CATALOG_DIR/PCS_Command_Catalog.txt"
+LOG_FILE="$HOME/PCS/logs/pcs_help_$(date +%Y%m%d_%H%M%S).log"
+
+mkdir -p "$CATALOG_DIR" "$HOME/PCS/logs"
+
+# === Step 1: Build or refresh catalog ===
+echo "Building PCS Command Catalog..." | tee "$LOG_FILE"
+find "$HOME/PCS" -type f \( -name "*.sh" -o -name "*.py" -o -perm -111 \) \
+  ! -path "*/logs/*" ! -path "*/.git/*" > "$CATALOG_DIR/all_files.tmp"
+
+echo "=== PHOENIX CRYSTAL SYSTEMS — COMMAND CATALOG ===" > "$CATALOG_FILE"
+echo "Generated: $(date)" >> "$CATALOG_FILE"
+echo "" >> "$CATALOG_FILE"
+
+while read -r FILE; do
+  NAME=$(basename "$FILE")
+  REL_PATH="${FILE#$HOME/PCS/}"
+  DESC=$(grep -m1 -E "^# " "$FILE" 2>/dev/null | sed 's/^# //')
+  if [ -z "$DESC" ]; then
+    DESC="(no description)"
+  fi
+  echo "- $NAME | $REL_PATH | $DESC" >> "$CATALOG_FILE"
+done < "$CATALOG_DIR/all_files.tmp"
+
+rm -f "$CATALOG_DIR/all_files.tmp"
+
+# === Step 2: Display Help Catalog ===
+clear
+echo "============================================================"
+echo "🏛️  PHOENIX CRYSTAL SYSTEMS — COMMAND HELP DIRECTORY"
+echo "============================================================"
+echo ""
+cat "$CATALOG_FILE" | less
+
+# === Step 3: Summary ===
+TOTAL_CMDS=$(grep -c "^-" "$CATALOG_FILE")
+echo ""
+echo "Total Commands: $TOTAL_CMDS" | tee -a "$LOG_FILE"
+echo "Catalog saved: $CATALOG_FILE" | tee -a "$LOG_FILE"

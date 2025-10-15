@@ -1,0 +1,18 @@
+{
+  "Whisper": {
+    "path": "/data/data/com.termux/files/home/PCS/brain/AI/whisper",
+    "status": "linked"
+  },
+  "Vosk": {
+    "path": "/data/data/com.termux/files/home/PCS/brain/AI/vosk",
+    "status": "linked"
+  },
+  "Mistral": {
+    "path": "/data/data/com.termux/files/home/PCS/brain/AI/mistral",
+    "status": "linked"
+  },
+  "Ollama": {
+    "path": "/data/data/com.termux/files/home/PCS/brain/AI/ollama",
+    "status": "linked"
+  }
+}

@@ -1,0 +1,17 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+PHOENIX_DIR="$HOME/PCS/brain/AI/Phoenix" echo 
+"[init_phoenix_brain] Setting up Phoenix AI 
+core at $PHOENIX_DIR"
+# create base folders
+mkdir -p "$PHOENIX_DIR/models" mkdir -p 
+"$PHOENIX_DIR/runtime" mkdir -p 
+"$PHOENIX_DIR/logs" mkdir -p 
+"$PHOENIX_DIR/config"
+# seed placeholder files
+touch "$PHOENIX_DIR/config/phoenix.conf"
+touch "$PHOENIX_DIR/logs/boot.log"
+
+# === BEGIN BODY ===
+
+# === END BODY ===

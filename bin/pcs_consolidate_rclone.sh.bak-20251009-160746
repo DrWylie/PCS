@@ -1,0 +1,25 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# PCS rclone Consolidation + Cleanup
+
+REMOTES=("gdrive" "backup")
+LOG_DIR="$HOME/PCS/logs"
+mkdir -p "$LOG_DIR"
+
+for REMOTE in "${REMOTES[@]}"; do
+  echo "[PCS] Consolidating rclone remote: $REMOTE" | tee -a "$LOG_DIR/rclone_${REMOTE}.log"
+
+  # --- 1. Delete logs and temp files from remote ---
+  rclone delete --include "*.log" "$REMOTE:PCS" 
+  rclone delete --include "*.tmp" "$REMOTE:PCS"
+  rclone delete --include "*.bak" "$REMOTE:PCS"
+
+  # --- 2. Deduplicate files (keep newest) ---
+  rclone dedupe --by-size --dedupe-mode newest "$REMOTE:PCS" \
+    --log-file "$LOG_DIR/rclone_${REMOTE}_dedupe.log" --log-level INFO
+
+  # --- 3. Verify remote integrity ---
+  rclone check "$REMOTE:PCS" "$REMOTE:PCS" --one-way --size-only \
+    --log-file "$LOG_DIR/rclone_${REMOTE}_check.log" --log-level INFO
+done
+
+echo "[PCS] rclone consolidation complete." | tee -a "$LOG_DIR/rclone_mirrors.log"

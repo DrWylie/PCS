@@ -1,0 +1,30 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+# PCS Cleaner: Deduplication + Defrag + Log Purge
+
+PCS_DIR="$HOME/PCS"
+
+echo "[PCS] Starting cleanup in $PCS_DIR"
+
+# 1. Deduplicate: keep newest version of duplicate files
+echo "[PCS] Deduplicating..."
+fdupes -rdN "$PCS_DIR" 2>/dev/null || {
+  echo "[WARN] fdupes not installed. Installing..."
+  pkg install -y fdupes
+  fdupes -rdN "$PCS_DIR"
+}
+
+# 2. Defrag: compact sqlite/db/large files and filesystem
+echo "[PCS] Defragmenting..."
+termux-fsck || true
+find "$PCS_DIR" -type f -name "*.db" -exec sqlite3 {} 'VACUUM;' \; 2>/dev/null
+
+# 3. Remove extra logs
+echo "[PCS] Purging logs..."
+find "$PCS_DIR" -type f -name "*.log*" -delete
+
+echo "[PCS] Cleanup complete."
+
+# === BEGIN BODY ===
+
+# === END BODY ===

@@ -1,0 +1,85 @@
+{
+  "generated_at_utc": "2025-10-14T06:36:25.758218+00:00",
+  "summary": {
+    "total": 15,
+    "healthy": 15,
+    "broken": 0
+  },
+  "results": [
+    {
+      "file": "adapter_cpp-python.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_cpp-rust.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_cpp.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_cs-java.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_go-js.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_java-kotlin.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_js-ts.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_js.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_kotlin-swift.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_python-rust.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_python.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_rust-go.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_shell.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_swift-cpp.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "file": "adapter_ts-cs.py",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

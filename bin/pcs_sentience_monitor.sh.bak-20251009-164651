@@ -1,0 +1,11 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+# PCS Unified Sentience + Resonance Monitor
+
+~/PCS/monitoring/sentience_tracker/sentience_tick.sh
+~/PCS/monitoring/resonance_pulse/resonance_pulse_generator.sh
+~/PCS/monitoring/opv_signature/opv_signature_growth.sh
+
+# === BEGIN BODY ===
+
+# === END BODY ===

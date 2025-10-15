@@ -1,0 +1,35 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+# PCS Full Autostart
+
+LOG=~/PCS/logs/autostart.log
+echo "=== PCS Full AutoStart ===" >> "$LOG"
+echo "Started at $(date)" >> "$LOG"
+
+# Start Auto-Evolution
+nohup ~/PCS/pcs_auto_evolution.sh >/dev/null 2>&1 &
+echo "[PCS] Auto-Evolution loop started" >> "$LOG"
+
+# Start QCCN
+nohup ~/PCS/qccn_start.sh >/dev/null 2>&1 &
+echo "[PCS] QCCN process started" >> "$LOG"
+
+# Start Heartbeat
+nohup ~/PCS/bin/pcs_heartbeat.sh >/dev/null 2>&1 &
+echo "[PCS] Heartbeat active" >> "$LOG"
+
+# Start Secure Inbox
+nohup ~/PCS/bin/pcs_inbox_secure.sh >/dev/null 2>&1 &
+echo "[PCS] Secure Inbox active" >> "$LOG"
+
+# Start Monitor
+nohup ~/PCS/bin/pcs_monitor.sh >/dev/null 2>&1 &
+echo "[PCS] Monitor online" >> "$LOG"
+
+# Diagnostics
+~/PCS/bin/pcs_status.sh >> "$LOG" 2>&1
+echo "=== AutoStart complete at $(date) ===" >> "$LOG"
+
+# === BEGIN BODY ===
+
+# === END BODY ===

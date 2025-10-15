@@ -1,0 +1,72 @@
+{
+  "fingerprint": "040c8234e2cb56c35741f50b590d9c00f55826307f65cee615fa109c48acef73",
+  "generated_at_utc": "2025-10-14T06:47:08.941651+00:00",
+  "index": {
+    "go->js": {
+      "module_file": "bridge_go-js.py",
+      "source": "go",
+      "target": "js",
+      "reverse_available": false
+    },
+    "cpp->rust": {
+      "module_file": "bridge_cpp-rust.py",
+      "source": "cpp",
+      "target": "rust",
+      "reverse_available": false
+    },
+    "python->rust": {
+      "module_file": "bridge_python-rust.py",
+      "source": "python",
+      "target": "rust",
+      "reverse_available": false
+    },
+    "rust->go": {
+      "module_file": "bridge_rust-go.py",
+      "source": "rust",
+      "target": "go",
+      "reverse_available": false
+    },
+    "js->ts": {
+      "module_file": "bridge_js-ts.py",
+      "source": "js",
+      "target": "ts",
+      "reverse_available": false
+    },
+    "ts->cs": {
+      "module_file": "bridge_ts-cs.py",
+      "source": "ts",
+      "target": "cs",
+      "reverse_available": false
+    },
+    "cs->java": {
+      "module_file": "bridge_cs-java.py",
+      "source": "cs",
+      "target": "java",
+      "reverse_available": false
+    },
+    "java->kotlin": {
+      "module_file": "bridge_java-kotlin.py",
+      "source": "java",
+      "target": "kotlin",
+      "reverse_available": false
+    },
+    "kotlin->swift": {
+      "module_file": "bridge_kotlin-swift.py",
+      "source": "kotlin",
+      "target": "swift",
+      "reverse_available": false
+    },
+    "swift->cpp": {
+      "module_file": "bridge_swift-cpp.py",
+      "source": "swift",
+      "target": "cpp",
+      "reverse_available": false
+    },
+    "cpp->python": {
+      "module_file": "bridge_cpp-python.py",
+      "source": "cpp",
+      "target": "python",
+      "reverse_available": false
+    }
+  }
+}

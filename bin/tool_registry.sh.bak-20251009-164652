@@ -1,0 +1,14 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+# PCS Tool Registry - lists tools with manifests
+REGISTRY=~/PCS/bin
+
+echo "[Tool Registry] Available tools:"
+for t in "$REGISTRY"/*.json; do
+  [ -f "$t" ] || continue
+  echo " - $(basename "$t" .json)"
+done
+
+# === BEGIN BODY ===
+
+# === END BODY ===

@@ -1,0 +1,7 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+echo "[PCS] Running pcs_heatmap.sh (placeholder)"
+
+# === BEGIN BODY ===
+
+# === END BODY ===

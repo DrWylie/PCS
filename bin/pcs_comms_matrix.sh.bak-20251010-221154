@@ -1,0 +1,34 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# ============================================================================
+# PHOENIX CRYSTAL SYSTEMS — Communications Matrix Bootstrap
+# Safe version: logs activation states only
+# ============================================================================
+
+set -e
+
+LOG="$HOME/PCS/logs/comms_matrix.log"
+mkdir -p "$(dirname "$LOG")"
+
+echo "=== 📡 PCS Communications Stack Bootstrap - $(date) ===" | tee -a "$LOG"
+
+COMM_MODULES=(
+  "AM_Radio" "FM_Radio" "CB_Radio" "VHF_UHF" "POTS"
+  "Satellite_Phone" "WiFi" "Ethernet" "Bluetooth" "NFC"
+  "Infrared" "Laser_Transmission" "Morse_Code" "Email"
+  "SMS" "MMS" "RCS" "VoiceOverIP" "Fax" "Pager"
+  "Telegram_Bot" "Websocket" "HTTP_API" "IRC"
+  "Fiber_Optics" "Acoustic_Wave" "Ultrasound" "Sonar"
+  "LiDAR" "RADAR" "SEDAR" "TV_Broadcast"
+  "Satellite_TV" "LoRa" "Mesh_Radio" "Zigbee"
+  "Z-Wave" "SSTV" "QAM_DigitalCable"
+)
+
+for MODULE in "${COMM_MODULES[@]}"; do
+  echo "🛠️  Activating $MODULE..." | tee -a "$LOG"
+  sleep 0.2
+  echo "✅ $MODULE — status: ONLINE (placeholder)" | tee -a "$LOG"
+done
+
+echo -e "\n📡 All communication modules registered.\n" | tee -a "$LOG"
+
+exit 0

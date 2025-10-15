@@ -1,0 +1,318 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+BASE=~/pcs
+BIN=$BASE/bin
+LOGS=$BASE/logs
+KEYS=$BASE/keys
+MODULES=$BASE/modules
+STATUS=$BASE/status
+QUEUE=$BASE/queue
+INBOX=$BASE/inbox
+OUTBOX=$BASE/outbox
+mkdir -p "$BIN" "$LOGS" "$KEYS" "$MODULES" "$STATUS" "$QUEUE" "$INBOX" "$OUTBOX"
+echo "[PCS] 🚀 Bootstrap complete."
+chmod +x ~/pcs/pcs_bootstrap.sh
+
+# --- Heartbeat ---
+nano ~/pcs/bin/pcs_heartbeat.sh
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+LOG=~/pcs/logs/heartbeat.log
+echo "[PCS] 💓 Heartbeat tick $(date)" | tee -a "$LOG"
+~/pcs/bin/pcs_remote_autopatch.sh >> "$LOG" 2>&1 || true
+~/pcs/bin/pcs_watchdog.sh >> "$LOG" 2>&1 || true
+~/pcs/bin/pcs_status.sh >> "$LOG" 2>&1 || true
+~/pcs/bin/pcs_status_report.sh >> "$LOG" 2>&1 || true
+~/pcs/bin/pcs_inbox_secure.sh >> "$LOG" 2>&1 || true
+chmod +x ~/pcs/bin/pcs_heartbeat.sh
+
+# --- Watchdog ---
+nano ~/pcs/bin/pcs_watchdog.sh
+#!/data/data/com.termux/files/usr/bin/bash
+LOG=~/pcs/logs/watchdog.log
+CORE_PROCS=("pcs_remote_autopatch.sh" "pcs_heartbeat.sh" "pcs_inbox_secure.sh")
+for P in "${CORE_PROCS[@]}"; do
+  if ! pgrep -f "$P" >/dev/null; then
+    echo "[PCS] ⚠️ Restarting $P..." | tee -a "$LOG"
+    nohup ~/pcs/bin/$P >> ~/pcs/logs/${P%.sh}.log 2>&1 &
+  fi
+done
+for M in $(find ~/pcs/modules -type f -name "*.sh"); do
+  NAME=$(basename "$M")
+  if ! pgrep -f "$NAME" >/dev/null; then
+    echo "[PCS] ⚠️ Restarting module $NAME..." | tee -a "$LOG"
+    nohup "$M" >> ~/pcs/logs/${NAME%.sh}.log 2>&1 &
+  fi
+done
+chmod +x ~/pcs/bin/pcs_watchdog.sh
+
+# --- Remote Autopatch ---
+nano ~/pcs/bin/pcs_remote_autopatch.sh
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+PREF_REMOTES=("PCSDrive" "phoenixgdrive" "Phoenix-drive")
+REMOTE_CONF=~/pcs/remote.conf
+LOG=~/pcs/logs/remote_autopatch.log
+WORKING_REMOTE=""
+for R in "${PREF_REMOTES[@]}"; do
+  if rclone listremotes | grep -q "^$R:"; then
+    if rclone ls "$R": --max-depth 1 --timeout=10 >/dev/null 2>&1; then
+      WORKING_REMOTE="$R"; break
+    else
+      yes y | rclone config reconnect "$R": >/dev/null 2>&1 || true
+      rclone ls "$R": --max-depth 1 --timeout=10 >/dev/null 2>&1 && WORKING_REMOTE="$R" && break
+    fi
+  fi
+done
+[ -z "$WORKING_REMOTE" ] && echo "[PCS] ❌ No remotes reachable." | tee -a "$LOG" && exit 1
+echo "$WORKING_REMOTE" > "$REMOTE_CONF"
+echo "[PCS] ✅ Using remote: $WORKING_REMOTE" | tee -a "$LOG"
+chmod +x ~/pcs/bin/pcs_remote_autopatch.sh
+
+# --- Status with Alerts ---
+nano ~/pcs/bin/pcs_status.sh
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+STATUS=~/pcs/status/system.json
+LOG=~/pcs/logs/status.log
+REMOTE_CONF=~/pcs/remote.conf
+QUEUE=~/pcs/queue
+NOW=$(date +"%Y-%m-%d %H:%M:%S")
+UPTIME=$(uptime -p 2>/dev/null || echo "N/A")
+MEM=$(free -h 2>/dev/null | grep Mem: | awk '{print $3 "/" $2}')
+DISK=$(df -h /data 2>/dev/null | tail -1 | awk '{print $3 "/" $2}')
+BATT=$(termux-battery-status 2>/dev/null | jq -r '.percentage' || echo "N/A")
+REMOTE=$(cat "$REMOTE_CONF" 2>/dev/null || echo "NONE")
+SYNC_Q=$(wc -l < "$QUEUE/sync.queue" 2>/dev/null || echo 0)
+RESTORE_Q=$(wc -l < "$QUEUE/restore.queue" 2>/dev/null || echo 0)
+PROCS=$(pgrep -af pcs_ | awk '{print $NF}' | sort | uniq | tr '\n' ',' | sed 's/,$//')
+ALERTS=()
+[ "$REMOTE" = "NONE" ] && ALERTS+=("\"Remote unreachable\"")
+[ "$BATT" != "N/A" ] && [ "$BATT" -lt 20 ] && ALERTS+=("\"Low battery: $BATT%\"")
+[ "$SYNC_Q" -gt 10 ] && ALERTS+=("\"Sync queue overflow: $SYNC_Q jobs\"")
+[ "$RESTORE_Q" -gt 10 ] && ALERTS+=("\"Restore queue overflow: $RESTORE_Q jobs\"")
+[ -z "$PROCS" ] && ALERTS+=("\"No PCS processes running\"")
+[ ${#ALERTS[@]} -eq 0 ] && ALERTS_JSON="[]" || ALERTS_JSON="[${ALERTS[*]}]"
+cat > "$STATUS" <<EOF
+{
+  "timestamp": "$NOW",
+  "uptime": "$UPTIME",
+  "memory": "$MEM",
+  "disk": "$DISK",
+  "battery": "$BATT",
+  "remote": "$REMOTE",
+  "queue": {"sync_jobs": $SYNC_Q, "restore_jobs": $RESTORE_Q},
+  "processes": [$(echo $PROCS | sed 's/,/","/g;s/^/"/;s/$/"/')],
+  "alerts": $ALERTS_JSON
+}
+EOF
+echo "[PCS] 📊 Status updated $NOW" | tee -a "$LOG"
+chmod +x ~/pcs/bin/pcs_status.sh
+
+# --- Status Reporter
+# ---#!/data/data/com.termux/files/usr/bin/bash
+nano ~/pcs/bin/pcs_status_report.shset -e
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+REMOTE_CONF=~/pcs/remote.conf
+STATUS=~/pcs/status/system.json
+LOG=~/pcs/logs/status_report.log
+REMOTE=$(cat "$REMOTE_CONF" 2>/dev/null || echo "NONE")
+[ "$REMOTE" = "NONE" ] && echo "[PCS] ⚠️ No remote, skipping report." | tee -a "$LOG" && exit 0
+rclone copy "$STATUS" "$REMOTE:PhoenixStatus" --create-empty-src-dirs >> "$LOG" 2>&1
+echo "[PCS] ✅ Status.json uploaded." | tee -a "$LOG"
+chmod +x ~/pcs/bin/pcs_status_report.sh
+
+# --- Secure Remote Inbox ---
+nano ~/pcs/bin/pcs_inbox_secure.sh
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+REMOTE_CONF=~/pcs/remote.conf
+INBOX=~/pcs/inbox
+OUTBOX=~/pcs/outbox
+KEYFILE=~/pcs/keys/remote.key
+WHITELIST=~/pcs/keys/whitelist.conf
+STATUS=~/pcs/status/system.json
+LOG=~/pcs/logs/inbox_secure.log
+mkdir -p "$INBOX" "$OUTBOX"
+REMOTE=$(cat "$REMOTE_CONF" 2>/dev/null || echo "NONE")
+[ "$REMOTE" = "NONE" ] && exit 0
+rclone copy "$REMOTE:PhoenixInbox" "$INBOX" --include "commands.json" --max-age 1d --create-empty-src-dirs >> "$LOG" 2>&1 || true
+[ ! -f "$INBOX/commands.json" ] && exit 0
+if [ -f "$KEYFILE" ]; then
+  EXPECTED=$(cat "$KEYFILE"); SIGNATURE=$(jq -r '.signature' "$INBOX/commands.json")
+  [ "$SIGNATURE" != "$EXPECTED" ] && mv "$INBOX/commands.json" "$INBOX/rejected_$(date +%s).json" && exit 0
+fi
+mapfile -t WHITELIST_CMDS < "$WHITELIST" 2>/dev/null || WHITELIST_CMDS=()
+while IFS= read -r CMD; do
+  ALLOWED=false; for W in "${WHITELIST_CMDS[@]}"; do [[ "$CMD" == "$W"* ]] && ALLOWED=true && break; done
+  if [ "$ALLOWED" = true ]; then
+    eval "$CMD" >> "$OUTBOX/results_$(date +%s).log" 2>&1
+  fi
+done < <(jq -r '.commands[]' "$INBOX/commands.json")
+mv "$INBOX/commands.json" "$INBOX/processed_$(date +%s).json"
+rclone copy "$OUTBOX" "$REMOTE:PhoenixOutbox" --create-empty-src-dirs >> "$LOG" 2>&1 || true
+[ -f "$STATUS" ] && rclone copy "$STATUS" "$REMOTE:PhoenixOutbox" --create-empty-src-dirs >> "$LOG" 2>&1 || true
+chmod +x ~/pcs/bin/pcs_inbox_secure.sh
+
+# --- Console ---
+nano ~/pcs/bin/pcs_console.sh
+#!/data/data/com.termux/files/usr/bin/bash
+STATUS=~/pcs/status/system.json
+jq -r '
+  "⏱️  Uptime: \(.uptime)",
+  "💾 Memory: \(.memory)",
+  "💽 Disk: \(.disk)",
+  "🔋 Battery: \(.battery)%",
+  "🌐 Remote: \(.remote)",
+  "📤 Sync Queue: \(.queue.sync_jobs) jobs",
+  "📥 Restore Queue: \(.queue.restore_jobs) jobs",
+  "⚙️  Processes:\n  - " + (.processes | join("\n  - ")),
+  "⚠️ Alerts: " + (.alerts | join(", "))
+' "$STATUS"
+chmod +x ~/pcs/bin/pcs_console.sh
+
+# --- Monitor ---
+nano ~/pcs/bin/pcs_monitor.sh
+#!/data/data/com.termux/files/usr/bin/bash
+STATUS=~/pcs/status/system.json
+LOGS=(~/pcs/logs/heartbeat.log ~/pcs/logs/watchdog.log ~/pcs/logs/remote_autopatch.log ~/pcs/logs/status.log)
+while true; do
+  clear; jq . "$STATUS"; echo; for F in "${LOGS[@]}"; do [ -f "$F" ] && echo "--- $(basename $F) ---" && tail -n 5 "$F"; done
+  sleep 5
+done
+chmod +x ~/pcs/bin/pcs_monitor.sh
+
+# --- Unified PCS Command ---
+nano ~/pcs/bin/pcs
+#!/data/data/com.termux/files/usr/bin/bash
+case "$1" in
+  status) ~/pcs/bin/pcs_status.sh ;;
+  sync) echo "[PCS] 🔄 Sync not yet expanded" ;;
+  console) ~/pcs/bin/pcs_console.sh ;;
+  monitor) ~/pcs/bin/pcs_monitor.sh ;;
+  logs) tail -f ~/pcs/logs/*.log ;;
+  heartbeat) ~/pcs/bin/pcs_heartbeat.sh ;;
+  *) echo "Usage: pcs {status|sync|console|monitor|logs|heartbeat}" ;;
+esac
+chmod +x ~/pcs/bin/pcs
+
+# --- Autostart Patch ---
+grep -q "pcs/bin" ~/.bashrc || echo 'export PATH=$PATH:~/pcs/bin' >> ~/.bashrc
+grep -q "pcs_heartbeat.sh" ~/.bashrc || echo "nohup ~/pcs/bin/pcs_heartbeat.sh >> ~/pcs/logs/heartbeat.log 2>&1 &" >> ~/.bashrc
+BASE=~/pcs
+BIN=$BASE/bin
+LOGS=$BASE/logs
+KEYS=$BASE/keys
+MODULES=$BASE/modules
+
+mkdir -p "$BIN" "$LOGS" "$KEYS" "$MODULES"
+
+MODE=${1:-auto}   # default mode is auto; run with "nano" to force nano edit
+
+echo "[PCS] 🚀 Bootstrap starting in $MODE mode..."
+
+make_script() {
+local path=$1
+local content=$2
+
+if [ "$MODE" = "nano" ]; then
+echo "[PCS] ✏️ Opening nano for $path..."
+[ -f "$path" ] || echo "$content" > "$path"
+nano "$path"
+else
+echo "$content" > "$path"
+fi
+chmod +x "$path"
+}
+
+# === Keys Loader ===
+
+make_script "$BASE/pcs_keys.sh" '#!/bin/bash
+KEYDIR=~/pcs/keys
+[ -f "$KEYDIR/github.token" ] && export GITHUB_TOKEN=$(cat $KEYDIR/github.token)
+[ -f "$KEYDIR/openai.key" ] && export OPENAI_API_KEY=$(cat $KEYDIR/openai.key)
+'
+
+# === GitHub Sync Loop ===
+
+make_script "$BASE/pcs_sync.sh" '#!/bin/bash
+cd ~/pcs || exit 1
+while true; do
+git add -A
+git commit -m "PCS autosync $(date)" || true
+git pull --rebase
+git push
+sleep 300
+done >> ~/pcs/logs/sync.log 2>&1
+'
+
+# === Diagnostics ===
+
+make_script "$BASE/pcs_diagnostics.sh" '#!/bin/bash
+echo "[PCS] 🩺 Diagnostics"
+termux-battery-status
+uptime
+free -h
+df -h /data
+'
+
+# === Reassembler ===
+
+make_script "$BASE/pcs_reassembler.sh" '#!/bin/bash
+LIST=~/pcs/modules/index.list
+find ~/pcs -type f -name "*.sh" | grep -v "/logs/" > $LIST
+echo "[PCS] 🧩 Indexed $(wc -l < $LIST) scripts into $LIST"
+'
+
+# === Unified Command ===
+
+make_script "$BIN/pcs" '#!/bin/bash
+case "$1" in
+  status)      ~/PCS/bin/pcs_status.sh ;;
+  report)      ~/PCS/bin/pcs_status_report.sh ;;
+  inbox)       ~/PCS/bin/pcs_inbox_secure.sh ;;
+  console)     ~/PCS/bin/pcs_console.sh ;;
+  monitor)     ~/PCS/bin/pcs_monitor.sh ;;
+  evolve)      nohup ~/PCS/pcs_auto_evolution.sh >/dev/null 2>&1 & ;;
+  qccn)        nohup ~/PCS/qccn_start.sh >/dev/null 2>&1 & ;;
+  heartbeat)   nohup ~/PCS/bin/pcs_heartbeat.sh >/dev/null 2>&1 & ;;
+  sync)        nohup ~/PCS/bin/pcs_sync.sh >/dev/null 2>&1 & ;;
+  reassemble)  ~/PCS/bin/pcs_reassembler.sh ;;
+  logs)        tail -f ~/PCS/logs/*.log ;;
+  update)      cd ~/PCS && git pull ;;
+  *)
+    echo "Usage: pcs {status|report|inbox|console|monitor|evolve|qccn|heartbeat|sync|reassemble|logs|update}"
+    ;;
+esac
+'
+chmod +x "$BIN/pcs"
+# === AutoStart ===
+
+make_script "$BASE/pcs_autostart.sh" '#!/bin/bash
+nohup ~/pcs/pcs_sync.sh >/dev/null 2>&1 &
+~/pcs/pcs_reassembler.sh >> ~/pcs/logs/reassembler.log 2>&1
+~/pcs/pcs_diagnostics.sh >> ~/pcs/logs/diagnostics.log 2>&1
+echo "[PCS] AutoStart executed at $(date)" >> ~/pcs/logs/autostart.log
+'
+
+PATH & Autostart
+
+grep -q "pcs/bin" /pcs/bin' >> ~/.bashrc
+grep -q "pcs_autostart.sh" ~/.bashrc || echo "nohup ~/pcs/pcs_autostart.sh >/dev/null 2>&1 &" >> ~/.bashrc
+
+echo "[PCS] 🎯 Bootstrap complete in $MODE mode."
+~/pcs/pcs_bootstrap.sh
+~/pcs/pcs_bootstrap.sh nano
+
+
+
+exec >> /data/data/com.termux/files/home/pcs/logs/master.log 2>&1
+'
+if [ -f "$HOME/PCS/state/bootstrap.flag" ]; then
+    echo "[*] Bootstrap already completed."
+else
+    echo "[*] Running initial bootstrap..."
+    # (insert bootstrap commands here if missing)
+    touch "$HOME/PCS/state/bootstrap.flag"
+fi

@@ -1,0 +1,91 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# ============================================================================
+# 🛰️  PHOENIX CRYSTAL SYSTEMS — COMMUNICATIONS MATRIX LOADER v2.1
+# ============================================================================
+# Loads and validates the PCS Communication Protocol Matrix configuration file.
+# Provides live verification of key module types and logs system status.
+# ============================================================================
+
+set -euo pipefail
+
+CONFIG="$HOME/PCS/configs/comm_protocol_matrix.cfg"
+LOG="$HOME/PCS/logs/comm_matrix.log"
+DATE_NOW="$(date '+%Y-%m-%d %H:%M:%S')"
+
+# --- Color codes ---
+BOLD="\e[1m"
+RESET="\e[0m"
+GREEN="\e[92m"
+YELLOW="\e[93m"
+RED="\e[91m"
+CYAN="\e[96m"
+
+# --- Init ---
+mkdir -p "$(dirname "$LOG")"
+echo "=== 📡 PCS Communications Matrix — $DATE_NOW ===" | tee "$LOG"
+
+# --- Check config existence ---
+if [ ! -f "$CONFIG" ]; then
+  echo -e "${RED}❌ Configuration file missing:${RESET} $CONFIG" | tee -a "$LOG"
+  echo "Please create it first: ~/PCS/configs/comm_protocol_matrix.cfg" | tee -a "$LOG"
+  exit 1
+fi
+
+# --- Header display ---
+echo -e "${CYAN}🔍 Loading Communication Protocols from:${RESET} $CONFIG" | tee -a "$LOG"
+echo -e "------------------------------------------------------------------" | tee -a "$LOG"
+
+# --- Section tracking ---
+CURRENT_SECTION=""
+
+while IFS= read -r LINE; do
+  [[ -z "$LINE" ]] && continue
+  [[ "$LINE" =~ ^# ]] && continue
+
+  if [[ "$LINE" =~ ^\[.*\]$ ]]; then
+    CURRENT_SECTION="${LINE#[}"
+    CURRENT_SECTION="${CURRENT_SECTION%]}"
+    echo -e "\n${BOLD}${CYAN}[$CURRENT_SECTION]${RESET}" | tee -a "$LOG"
+  elif [[ "$LINE" =~ ^- ]]; then
+    MODULE="${LINE#- }"
+    MODULE_TRIMMED="$(echo "$MODULE" | xargs)"
+    echo -e "   ${GREEN}✔${RESET} $MODULE_TRIMMED" | tee -a "$LOG"
+  fi
+done < "$CONFIG"
+
+# --- System capability tests (optional live validation) ---
+echo -e "\n${YELLOW}🔧 Running Live Capability Checks...${RESET}" | tee -a "$LOG"
+
+# WiFi test
+if termux-wifi-connectioninfo 2>/dev/null | grep -q '"ssid"'; then
+  echo -e "📶 Wi-Fi: ${GREEN}CONNECTED${RESET}" | tee -a "$LOG"
+else
+  echo -e "📶 Wi-Fi: ${RED}OFFLINE${RESET}" | tee -a "$LOG"
+fi
+
+# Bluetooth test
+if termux-bt 2>/dev/null | grep -q "enabled"; then
+  echo -e "🟦 Bluetooth: ${GREEN}ENABLED${RESET}" | tee -a "$LOG"
+else
+  echo -e "🟦 Bluetooth: ${RED}DISABLED${RESET}" | tee -a "$LOG"
+fi
+
+# Internet test
+if ping -c1 -W1 8.8.8.8 >/dev/null 2>&1; then
+  echo -e "🌐 Internet: ${GREEN}ONLINE${RESET}" | tee -a "$LOG"
+else
+  echo -e "🌐 Internet: ${RED}OFFLINE${RESET}" | tee -a "$LOG"
+fi
+
+# NFC presence test
+if getprop | grep -qi "nfc"; then
+  echo -e "📲 NFC: ${GREEN}PRESENT${RESET}" | tee -a "$LOG"
+else
+  echo -e "📲 NFC: ${YELLOW}NOT DETECTED${RESET}" | tee -a "$LOG"
+fi
+
+# --- Summary ---
+echo -e "\n${BOLD}✅ PCS Communications Matrix Loaded Successfully${RESET}" | tee -a "$LOG"
+echo "📜 Log saved at: $LOG" | tee -a "$LOG"
+echo "------------------------------------------------------------------" | tee -a "$LOG"
+exit 0

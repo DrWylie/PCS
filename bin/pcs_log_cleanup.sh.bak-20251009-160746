@@ -1,0 +1,14 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# PCS Log Cleanup
+# Rotates & prunes logs older than 30 days
+
+LOG_DIR="$HOME/PCS/logs"
+RETENTION_DAYS=30
+
+echo "=== PCS Log Cleanup ==="
+echo "$(date): [*] Checking $LOG_DIR for old logs..."
+
+# Find and remove logs older than 30 days
+find "$LOG_DIR" -type f -name "*.log" -mtime +$RETENTION_DAYS -print -delete
+
+echo "$(date): Cleanup complete. Logs older than $RETENTION_DAYS days removed."
